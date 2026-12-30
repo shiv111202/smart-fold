@@ -1,6 +1,6 @@
 {
-  "name": "smart-fold",
-  "displayName": "Smart Fold",
+  "name": "better-fold",
+  "displayName": "Better Fold",
   "description": "Automatically detect the folding level at the cursor and fold at that level.",
   "version": "0.0.2",
   "publisher": "ShivNakil",
