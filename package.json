@@ -4,6 +4,10 @@
   "description": "Automatically detect the folding level at the cursor and fold at that level.",
   "version": "0.0.2",
   "publisher": "ShivNakil",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shiv111202/smart-fold"
+  },
   "engines": {
     "vscode": "^1.85.0"
   },
