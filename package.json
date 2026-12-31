@@ -2,7 +2,7 @@
   "name": "better-fold",
   "displayName": "Better Fold",
   "description": "Automatically detect the folding level at the cursor and fold at that level.",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "publisher": "ShivNakil",
   "repository": {
     "type": "git",
@@ -23,12 +23,21 @@
       {
         "command": "smartFold.foldAtCursorLevel",
         "title": "Smart Fold: Fold at Current Region Level"
+      },
+      {
+        "command": "smartFold.unfoldAtCursorLevel",
+        "title": "Smart Fold: Unfold at Current Region Level"
       }
     ],
     "keybindings": [
       {
-        "command": "smartFold.foldAtCursorLevel",
         "key": "ctrl+alt+f",
+        "command": "smartFold.foldAtCursorLevel",
+        "when": "editorTextFocus"
+      },
+      {
+        "key": "ctrl+alt+g",
+        "command": "smartFold.unfoldAtCursorLevel",
         "when": "editorTextFocus"
       }
     ]

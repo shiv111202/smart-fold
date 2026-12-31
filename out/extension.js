@@ -4,43 +4,84 @@ exports.activate = activate;
 exports.deactivate = deactivate;
 const vscode = require("vscode");
 /**
- * Smart Fold detects how deeply the cursor is nested inside the document's
- * folding ranges, then asks VS Code to fold at that level.
- *
- * No folding-level setting is required: the level is inferred from the
- * cursor's current line every time the command runs.
+ * Detect the nesting level at the cursor.
  */
-function activate(context) {
-    const command = vscode.commands.registerCommand('smartFold.foldAtCursorLevel', async () => {
-        const editor = vscode.window.activeTextEditor;
-        if (!editor) {
-            vscode.window.showInformationMessage('Smart Fold: Open a text editor first.');
+async function getCursorFoldingLevel(editor) {
+    const line = editor.selection.active.line;
+    const ranges = await vscode.commands.executeCommand('vscode.executeFoldingRangeProvider', editor.document.uri);
+    if (!ranges || ranges.length === 0) {
+        vscode.window.showInformationMessage('Smart Fold: No folding regions were found for this document.');
+        return undefined;
+    }
+    const containingRanges = ranges.filter(range => range.start <= line && line <= range.end);
+    if (containingRanges.length === 0) {
+        vscode.window.showInformationMessage('Smart Fold: Place the cursor on or inside a foldable region.');
+        return undefined;
+    }
+    return {
+        ranges,
+        level: Math.min(9, containingRanges.length)
+    };
+}
+/**
+ * Calculate the nesting depth of an individual folding range.
+ */
+function getRangeDepth(target, ranges) {
+    const parentCount = ranges.filter(parent => parent.start <= target.start &&
+        parent.end >= target.end &&
+        (parent.start < target.start ||
+            parent.end > target.end)).length;
+    return parentCount + 1;
+}
+/**
+ * Fold or unfold at the detected nesting level.
+ */
+async function executeSmartFold(action) {
+    const editor = vscode.window.activeTextEditor;
+    if (!editor) {
+        vscode.window.showInformationMessage('Smart Fold: Open a text editor first.');
+        return;
+    }
+    try {
+        const info = await getCursorFoldingLevel(editor);
+        if (!info) {
             return;
         }
-        const line = editor.selection.active.line;
-        try {
-            const ranges = await vscode.commands.executeCommand('vscode.executeFoldingRangeProvider', editor.document.uri);
-            if (!ranges || ranges.length === 0) {
-                vscode.window.showInformationMessage('Smart Fold: No folding regions were found for this document.');
-                return;
-            }
-            // Every folding range containing the cursor contributes one
-            // nesting level. For well-formed nested ranges, this gives the
-            // level of the region at the cursor.
-            const containingRanges = ranges.filter(range => range.start <= line && line <= range.end);
-            if (containingRanges.length === 0) {
-                vscode.window.showInformationMessage('Smart Fold: Place the cursor on or inside a foldable region.');
-                return;
-            }
-            const level = Math.min(9, containingRanges.length);
+        const { ranges, level } = info;
+        if (action === 'fold') {
+            // Preserve your existing folding logic.
             await vscode.commands.executeCommand(`editor.foldLevel${level}`);
         }
-        catch (error) {
-            const message = error instanceof Error ? error.message : String(error);
-            vscode.window.showErrorMessage(`Smart Fold failed: ${message}`);
+        else {
+            // Find every region at the same nesting level.
+            const targetRanges = ranges.filter(range => getRangeDepth(range, ranges) === level);
+            // Get unique starting lines.
+            const selectionLines = [
+                ...new Set(targetRanges.map(range => range.start))
+            ];
+            if (selectionLines.length === 0) {
+                return;
+            }
+            // Unfold exactly one level at all matching regions.
+            await vscode.commands.executeCommand('editor.unfold', {
+                levels: 1,
+                selectionLines
+            });
         }
+    }
+    catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        vscode.window.showErrorMessage(`Smart Fold failed: ${message}`);
+    }
+}
+function activate(context) {
+    const foldCommand = vscode.commands.registerCommand('smartFold.foldAtCursorLevel', async () => {
+        await executeSmartFold('fold');
     });
-    context.subscriptions.push(command);
+    const unfoldCommand = vscode.commands.registerCommand('smartFold.unfoldAtCursorLevel', async () => {
+        await executeSmartFold('unfold');
+    });
+    context.subscriptions.push(foldCommand, unfoldCommand);
 }
 function deactivate() { }
 //# sourceMappingURL=extension.js.map
