@@ -1,7 +1,7 @@
 
-# Smart Fold 0.0.3
+# Better Fold 0.0.3
 
-Smart Fold automatically detects the folding nesting level at the cursor.
+Better Fold automatically detects the folding nesting level at the cursor.
 
 It supports both folding and unfolding at the detected level.
 There is no level setting to configure.
@@ -12,8 +12,8 @@ There is no level setting to configure.
 
 2. Run either command from the Command Palette:
 
-   - **Smart Fold: Fold at Current Region Level**
-   - **Smart Fold: Unfold at Current Region Level**
+   - **Better Fold: Fold at Current Region Level**
+   - **Better Fold: Unfold at Current Region Level**
 
 ### Default Keyboard Shortcuts
 
@@ -31,8 +31,8 @@ Open **Preferences: Open Keyboard Shortcuts**.
 
 Search for:
 
-- `Smart Fold: Fold at Current Region Level`
-- `Smart Fold: Unfold at Current Region Level`
+- `Better Fold: Fold at Current Region Level`
+- `Better Fold: Unfold at Current Region Level`
 
 Assign your preferred keyboard shortcuts.
 
@@ -42,12 +42,12 @@ Alternatively, edit `keybindings.json`:
 [
   {
     "key": "ctrl+alt+f",
-    "command": "smartFold.foldAtCursorLevel",
+    "command": "betterFold.foldAtCursorLevel",
     "when": "editorTextFocus"
   },
   {
     "key": "ctrl+alt+g",
-    "command": "smartFold.unfoldAtCursorLevel",
+    "command": "betterFold.unfoldAtCursorLevel",
     "when": "editorTextFocus"
   }
 ]

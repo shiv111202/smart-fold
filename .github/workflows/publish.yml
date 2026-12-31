@@ -1,5 +1,5 @@
 
-name: Publish Smart Fold
+name: Publish Better Fold
 
 on:
   workflow_dispatch:

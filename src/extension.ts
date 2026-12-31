@@ -22,7 +22,7 @@ async function getCursorFoldingLevel(
 
   if (!ranges || ranges.length === 0) {
     vscode.window.showInformationMessage(
-      'Smart Fold: No folding regions were found for this document.'
+      'Better Fold: No folding regions were found for this document.'
     );
     return undefined;
   }
@@ -33,7 +33,7 @@ async function getCursorFoldingLevel(
 
   if (containingRanges.length === 0) {
     vscode.window.showInformationMessage(
-      'Smart Fold: Place the cursor on or inside a foldable region.'
+      'Better Fold: Place the cursor on or inside a foldable region.'
     );
     return undefined;
   }
@@ -67,7 +67,7 @@ function getRangeDepth(
 /**
  * Fold or unfold at the detected nesting level.
  */
-async function executeSmartFold(
+async function executeBetterFold(
   action: 'fold' | 'unfold'
 ): Promise<void> {
 
@@ -75,7 +75,7 @@ async function executeSmartFold(
 
   if (!editor) {
     vscode.window.showInformationMessage(
-      'Smart Fold: Open a text editor first.'
+      'Better Fold: Open a text editor first.'
     );
     return;
   }
@@ -127,7 +127,7 @@ async function executeSmartFold(
       error instanceof Error ? error.message : String(error);
 
     vscode.window.showErrorMessage(
-      `Smart Fold failed: ${message}`
+      `Better Fold failed: ${message}`
     );
   }
 }
@@ -135,16 +135,16 @@ async function executeSmartFold(
 export function activate(context: vscode.ExtensionContext) {
 
   const foldCommand = vscode.commands.registerCommand(
-    'smartFold.foldAtCursorLevel',
+    'betterFold.foldAtCursorLevel',
     async () => {
-      await executeSmartFold('fold');
+      await executeBetterFold('fold');
     }
   );
 
   const unfoldCommand = vscode.commands.registerCommand(
-    'smartFold.unfoldAtCursorLevel',
+    'betterFold.unfoldAtCursorLevel',
     async () => {
-      await executeSmartFold('unfold');
+      await executeBetterFold('unfold');
     }
   );
 

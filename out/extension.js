@@ -10,12 +10,12 @@ async function getCursorFoldingLevel(editor) {
     const line = editor.selection.active.line;
     const ranges = await vscode.commands.executeCommand('vscode.executeFoldingRangeProvider', editor.document.uri);
     if (!ranges || ranges.length === 0) {
-        vscode.window.showInformationMessage('Smart Fold: No folding regions were found for this document.');
+        vscode.window.showInformationMessage('Better Fold: No folding regions were found for this document.');
         return undefined;
     }
     const containingRanges = ranges.filter(range => range.start <= line && line <= range.end);
     if (containingRanges.length === 0) {
-        vscode.window.showInformationMessage('Smart Fold: Place the cursor on or inside a foldable region.');
+        vscode.window.showInformationMessage('Better Fold: Place the cursor on or inside a foldable region.');
         return undefined;
     }
     return {
@@ -36,10 +36,10 @@ function getRangeDepth(target, ranges) {
 /**
  * Fold or unfold at the detected nesting level.
  */
-async function executeSmartFold(action) {
+async function executeBetterFold(action) {
     const editor = vscode.window.activeTextEditor;
     if (!editor) {
-        vscode.window.showInformationMessage('Smart Fold: Open a text editor first.');
+        vscode.window.showInformationMessage('Better Fold: Open a text editor first.');
         return;
     }
     try {
@@ -71,15 +71,15 @@ async function executeSmartFold(action) {
     }
     catch (error) {
         const message = error instanceof Error ? error.message : String(error);
-        vscode.window.showErrorMessage(`Smart Fold failed: ${message}`);
+        vscode.window.showErrorMessage(`Better Fold failed: ${message}`);
     }
 }
 function activate(context) {
-    const foldCommand = vscode.commands.registerCommand('smartFold.foldAtCursorLevel', async () => {
-        await executeSmartFold('fold');
+    const foldCommand = vscode.commands.registerCommand('betterFold.foldAtCursorLevel', async () => {
+        await executeBetterFold('fold');
     });
-    const unfoldCommand = vscode.commands.registerCommand('smartFold.unfoldAtCursorLevel', async () => {
-        await executeSmartFold('unfold');
+    const unfoldCommand = vscode.commands.registerCommand('betterFold.unfoldAtCursorLevel', async () => {
+        await executeBetterFold('unfold');
     });
     context.subscriptions.push(foldCommand, unfoldCommand);
 }

@@ -15,29 +15,29 @@
     "Other"
   ],
   "activationEvents": [
-    "onCommand:smartFold.foldAtCursorLevel"
+    "onCommand:betterFold.foldAtCursorLevel"
   ],
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
       {
-        "command": "smartFold.foldAtCursorLevel",
-        "title": "Smart Fold: Fold at Current Region Level"
+        "command": "betterFold.foldAtCursorLevel",
+        "title": "Better Fold: Fold at Current Region Level"
       },
       {
-        "command": "smartFold.unfoldAtCursorLevel",
-        "title": "Smart Fold: Unfold at Current Region Level"
+        "command": "betterFold.unfoldAtCursorLevel",
+        "title": "Better Fold: Unfold at Current Region Level"
       }
     ],
     "keybindings": [
       {
         "key": "ctrl+alt+f",
-        "command": "smartFold.foldAtCursorLevel",
+        "command": "betterFold.foldAtCursorLevel",
         "when": "editorTextFocus"
       },
       {
         "key": "ctrl+alt+g",
-        "command": "smartFold.unfoldAtCursorLevel",
+        "command": "betterFold.unfoldAtCursorLevel",
         "when": "editorTextFocus"
       }
     ]
