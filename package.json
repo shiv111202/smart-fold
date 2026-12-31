@@ -2,7 +2,7 @@
   "name": "better-fold",
   "displayName": "Better Fold",
   "description": "Automatically detect the folding level at the cursor and fold at that level.",
-  "version": "0.0.3",
+  "version": "1.0.0",
   "publisher": "ShivNakil",
   "repository": {
     "type": "git",
